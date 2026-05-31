@@ -1,34 +1,5 @@
 [
   {
-    "id": "beauty-of-joseon-serum",
-    "name": "Glow Serum",
-    "brand": "Beauty of Joseon",
-    "category": "care",
-    "price": 185,
-    "image": "/uploads/48692362-0654-458f-b7d9-dee77c85d491.jpg",
-    "stockStatus": "in_stock",
-    "promoSections": [
-      "hit"
-    ],
-    "volume": "30 мл",
-    "tag": "K-Beauty"
-  },
-  {
-    "id": "dr-ceuracle-spf",
-    "name": "Daily Sun Fluid",
-    "brand": "Dr. Ceuracle",
-    "category": "spf",
-    "price": 195,
-    "oldPrice": 225,
-    "image": "https://images.unsplash.com/photo-1556228724-4b2f45718f1d?q=80&w=1200&auto=format&fit=crop",
-    "stockStatus": "out_of_stock",
-    "promoSections": [
-      "discount"
-    ],
-    "volume": "50 мл",
-    "tag": "SPF 50"
-  },
-  {
     "id": "hera-foundation",
     "name": "Soft Glow Foundation",
     "brand": "Hera",
