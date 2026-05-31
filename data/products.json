@@ -1,0 +1,87 @@
+[
+  {
+    "id": "beauty-of-joseon-serum",
+    "name": "Glow Serum",
+    "brand": "Beauty of Joseon",
+    "category": "care",
+    "price": 185,
+    "image": "/uploads/48692362-0654-458f-b7d9-dee77c85d491.jpg",
+    "stockStatus": "in_stock",
+    "promoSections": [
+      "hit"
+    ],
+    "volume": "30 мл",
+    "tag": "K-Beauty"
+  },
+  {
+    "id": "dr-ceuracle-spf",
+    "name": "Daily Sun Fluid",
+    "brand": "Dr. Ceuracle",
+    "category": "spf",
+    "price": 195,
+    "oldPrice": 225,
+    "image": "https://images.unsplash.com/photo-1556228724-4b2f45718f1d?q=80&w=1200&auto=format&fit=crop",
+    "stockStatus": "out_of_stock",
+    "promoSections": [
+      "discount"
+    ],
+    "volume": "50 мл",
+    "tag": "SPF 50"
+  },
+  {
+    "id": "hera-foundation",
+    "name": "Soft Glow Foundation",
+    "brand": "Hera",
+    "category": "tone",
+    "price": 320,
+    "image": "https://images.unsplash.com/photo-1631730486572-226d1f595b68?q=80&w=1200&auto=format&fit=crop",
+    "stockStatus": "in_stock",
+    "promoSections": [
+      "new"
+    ],
+    "volume": "30 мл",
+    "tag": "Тон"
+  },
+  {
+    "id": "isntree-toner",
+    "name": "Green Tea Fresh Toner",
+    "brand": "Isntree",
+    "category": "cleansing",
+    "price": 210,
+    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1200&auto=format&fit=crop",
+    "stockStatus": "in_stock",
+    "promoSections": [],
+    "volume": "200 мл",
+    "tag": "Баланс"
+  },
+  {
+    "id": "laneige-mask",
+    "name": "Lip Sleeping Mask",
+    "brand": "Laneige",
+    "category": "makeup",
+    "price": 165,
+    "oldPrice": 195,
+    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1200&auto=format&fit=crop",
+    "stockStatus": "in_stock",
+    "promoSections": [
+      "hit",
+      "discount"
+    ],
+    "volume": "20 г",
+    "tag": "Бестселлер"
+  },
+  {
+    "id": "round-lab-cream",
+    "name": "Birch Moisturizing Cream",
+    "brand": "Round Lab",
+    "category": "care",
+    "price": 240,
+    "image": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=1200&auto=format&fit=crop",
+    "stockStatus": "low_stock",
+    "promoSections": [
+      "new"
+    ],
+    "volume": "80 мл",
+    "tag": "Увлажнение"
+  }
+]
