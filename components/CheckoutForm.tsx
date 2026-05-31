@@ -120,8 +120,15 @@ export function CheckoutForm() {
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-[1fr_auto] gap-3 border-b border-beauty-line pb-4 last:border-0 last:pb-0"
+                  className="grid grid-cols-[auto_1fr_auto] gap-3 border-b border-beauty-line pb-4 last:border-0 last:pb-0"
                 >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.image}
+                    alt={`${item.brand} ${item.name}`}
+                    className="h-14 w-14 shrink-0 rounded-md border border-beauty-line bg-beauty-accentSoft object-cover sm:h-16 sm:w-16"
+                  />
+
                   <div className="min-w-0">
                     <p className="truncate text-xs uppercase text-beauty-muted">
                       {item.brand}
