@@ -7,9 +7,9 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Селективная и корейская косметика",
   description:
-    "Каталог Bahar Beauty: уход, макияж, SPF, очищение и тональные средства с оплатой при получении.",
+    "Каталог Elite Cosmetic: уход, макияж, SPF, очищение и тональные средства с оплатой при получении.",
   openGraph: {
-    title: "Bahar Beauty - косметика с оплатой при получении",
+    title: "Elite Cosmetic - косметика с оплатой при получении",
     description:
       "Выбирайте селективную и корейскую косметику онлайн, оплачивайте при получении.",
     url: "/",
@@ -36,7 +36,7 @@ export default async function Home({ searchParams }: HomeProps) {
               Selective Korean Beauty
             </p>
             <h1 className="font-display text-5xl leading-[0.92] text-beauty-plum sm:text-6xl">
-              Bahar Beauty
+              Elite Cosmetic
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-beauty-muted">
               Селективная и корейская косметика с быстрым заказом без онлайн

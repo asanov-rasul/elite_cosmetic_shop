@@ -210,7 +210,7 @@ export function CheckoutForm() {
               name="phone"
               value={phone}
               onChange={(event) => setPhone(formatPhone(event.target.value))}
-              placeholder="+993 12 345 678"
+              placeholder="+993 65 123456"
               autoComplete="tel"
               inputMode="tel"
               required

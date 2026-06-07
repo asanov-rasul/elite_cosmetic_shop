@@ -4,7 +4,7 @@ import { Clock, MapPin, Phone, RefreshCcw, Truck } from "lucide-react";
 const footerItems = [
   {
     title: "Контакты",
-    text: "+993 65 000000\nInstagram: @baharbeauty",
+    text: "+993 61 078859\nInstagram: @elite_cosmetic_shop",
     icon: Phone,
   },
   {
@@ -33,7 +33,7 @@ export function SiteFooter() {
             href="/"
             className="font-display text-3xl leading-none text-beauty-plum"
           >
-            Bahar Beauty
+            Elite Cosmetic
           </Link>
           <p className="mt-3 max-w-sm text-sm leading-6 text-beauty-muted">
             Селективная и корейская косметика с оплатой при получении.

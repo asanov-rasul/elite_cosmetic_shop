@@ -14,7 +14,7 @@ export function SiteHeader() {
           href="/"
           className="font-display text-2xl leading-none text-beauty-plum"
         >
-          Bahar Beauty
+          Elite Cosmetic
         </Link>
 
         <form

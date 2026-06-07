@@ -20,17 +20,17 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   ),
   title: {
-    default: "Bahar Beauty",
-    template: "%s | Bahar Beauty",
+    default: "Elite Cosmetic",
+    template: "%s | Elite Cosmetic",
   },
   description:
     "Селективная и корейская косметика с оплатой при получении. Уход, макияж, SPF и тональные средства.",
   openGraph: {
-    title: "Bahar Beauty",
+    title: "Elite Cosmetic",
     description:
       "Селективная и корейская косметика с оплатой при получении.",
     url: "/",
-    siteName: "Bahar Beauty",
+    siteName: "Elite Cosmetic",
     locale: "ru_RU",
     type: "website",
   },

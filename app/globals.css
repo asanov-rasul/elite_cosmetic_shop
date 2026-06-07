@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  color: #2d2930;
-  background: #f6f0f8;
+  color: #2f271f;
+  background: #f7efe3;
 }
 
 * {
@@ -18,15 +18,15 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at top left, rgba(217, 196, 232, 0.58), transparent 34rem),
-    linear-gradient(180deg, rgba(239, 229, 246, 0.82), rgba(246, 240, 248, 0.2)),
-    #f6f0f8;
-  color: #2d2930;
+    radial-gradient(circle at top left, rgba(214, 188, 150, 0.48), transparent 34rem),
+    linear-gradient(180deg, rgba(241, 225, 202, 0.82), rgba(247, 239, 227, 0.24)),
+    #f7efe3;
+  color: #2f271f;
 }
 
 ::selection {
-  background: #d9c4e8;
-  color: #3b2142;
+  background: #d8bd94;
+  color: #3a2818;
 }
 
 button,
