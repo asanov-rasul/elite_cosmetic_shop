@@ -54,5 +54,21 @@
     ],
     "volume": "80 мл",
     "tag": "Увлажнение"
+  },
+  {
+    "id": "gucci-тоналка",
+    "name": "Тоналка",
+    "brand": "Gucci",
+    "category": "tone",
+    "price": 530,
+    "oldPrice": 600,
+    "image": "/uploads/6af00e95-442f-437b-a845-dfc65f1171ae.webp",
+    "stockStatus": "in_stock",
+    "promoSections": [
+      "hit",
+      "new",
+      "discount"
+    ],
+    "volume": "30 мл"
   }
 ]

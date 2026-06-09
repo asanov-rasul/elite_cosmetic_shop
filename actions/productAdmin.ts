@@ -1,14 +1,15 @@
 "use server";
 
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import {
+  createProduct,
+  deleteStoredProduct,
   getProducts,
   productInputSchema,
   productSchema,
-  writeProducts,
+  updateStoredProduct,
+  uploadProductImage,
 } from "@/lib/productCatalog";
 import { promoSections, type Product, type PromoSection } from "@/types/product";
 
@@ -25,8 +26,6 @@ const deleteSchema = z.object({
 const updateSchema = productSchema.extend({
   adminPassword: z.string().min(1),
 });
-
-const uploadDir = path.join(process.cwd(), "public", "uploads");
 
 function assertAdminPassword(formData: FormData) {
   const configuredPassword = process.env.ADMIN_PASSWORD;
@@ -77,14 +76,7 @@ async function saveUploadedImage(formData: FormData) {
     throw new Error("Фото должно быть меньше 4 МБ");
   }
 
-  const extension = file.type.split("/")[1] === "jpeg" ? "jpg" : file.type.split("/")[1];
-  const fileName = `${crypto.randomUUID()}.${extension}`;
-  const bytes = Buffer.from(await file.arrayBuffer());
-
-  await fs.mkdir(uploadDir, { recursive: true });
-  await fs.writeFile(path.join(uploadDir, fileName), bytes);
-
-  return `/uploads/${fileName}`;
+  return uploadProductImage(file);
 }
 
 async function readProductInput(formData: FormData, fallbackImage?: string) {
@@ -123,7 +115,7 @@ export async function addProduct(
       ? `${baseId}-${crypto.randomUUID().slice(0, 6)}`
       : baseId;
 
-    await writeProducts([...products, { id, ...input } as Product]);
+    await createProduct({ id, ...input } as Product);
     refreshCatalog();
 
     return { ok: true, message: "Товар добавлен в каталог" };
@@ -157,25 +149,19 @@ export async function updateProduct(
       adminPassword: formData.get("adminPassword"),
     });
 
-    const nextProducts = products.map((product) =>
-      product.id === parsed.id
-        ? {
-            id: parsed.id,
-            name: parsed.name,
-            brand: parsed.brand,
-            category: parsed.category,
-            price: parsed.price,
-            oldPrice: parsed.oldPrice,
-            image: parsed.image,
-            stockStatus: parsed.stockStatus,
-            promoSections: parsed.promoSections,
-            volume: parsed.volume || undefined,
-            tag: parsed.tag || undefined,
-          }
-        : product,
-    );
-
-    await writeProducts(nextProducts);
+    await updateStoredProduct({
+      id: parsed.id,
+      name: parsed.name,
+      brand: parsed.brand,
+      category: parsed.category,
+      price: parsed.price,
+      oldPrice: parsed.oldPrice,
+      image: parsed.image,
+      stockStatus: parsed.stockStatus,
+      promoSections: parsed.promoSections,
+      volume: parsed.volume || undefined,
+      tag: parsed.tag || undefined,
+    });
     refreshCatalog();
 
     return { ok: true, message: "Товар обновлен" };
@@ -199,8 +185,7 @@ export async function deleteProduct(
 
     assertAdminPassword(formData);
 
-    const products = await getProducts();
-    await writeProducts(products.filter((product) => product.id !== id));
+    await deleteStoredProduct(id);
     refreshCatalog();
 
     return { ok: true, message: "Товар удален" };

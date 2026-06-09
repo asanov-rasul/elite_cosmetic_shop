@@ -112,9 +112,6 @@ export function AdminProducts({ products }: AdminProductsProps) {
             placeholder="Введите пароль администратора"
           />
         </label>
-        <p className="mt-2 text-sm text-beauty-muted">
-          Пароль должен быть задан на сервере в переменной ADMIN_PASSWORD.
-        </p>
       </div>
 
       {result ? (
