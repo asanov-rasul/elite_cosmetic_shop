@@ -48,6 +48,8 @@ function escapeHtml(value: string) {
     .replace(/>/g, "&gt;");
 }
 
+const COURIER_FEE = 20;
+
 export async function sendOrder(formData: FormData): Promise<SendOrderResult> {
   try {
     const rawItems = String(formData.get("items") || "[]");
@@ -70,10 +72,14 @@ export async function sendOrder(formData: FormData): Promise<SendOrderResult> {
       throw new Error("Telegram credentials are not configured");
     }
 
-    const total = order.items.reduce(
+    const isCourier = order.deliveryMethod === "courier";
+
+    const subtotal = order.items.reduce(
       (sum, item) => sum + item.price * item.quantity,
       0,
     );
+
+    const total = subtotal + (isCourier ? COURIER_FEE : 0);
 
     const productLines = order.items
       .map((item, index) => {
@@ -84,8 +90,8 @@ export async function sendOrder(formData: FormData): Promise<SendOrderResult> {
       })
       .join("\n\n");
 
-    const message = [
-      "<b>Новый заказ Bahar Beauty</b>",
+    const messageParts = [
+      "<b>🛍 Новый заказ Elite Cosmetic</b>",
       "",
       `<b>Имя:</b> ${escapeHtml(order.fullName)}`,
       `<b>Телефон:</b> ${escapeHtml(order.phone)}`,
@@ -98,10 +104,12 @@ export async function sendOrder(formData: FormData): Promise<SendOrderResult> {
       "<b>Товары:</b>",
       productLines,
       "",
+      `<b>Сумма товаров:</b> ${money.format(subtotal)}`,
+      isCourier ? `<b>Доставка курьером:</b> +${COURIER_FEE} TMT` : "",
       `<b>Итого:</b> ${money.format(total)}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
+    ];
+
+    const message = messageParts.filter(Boolean).join("\n");
 
     const response = await fetch(
       `https://api.telegram.org/bot${token}/sendMessage`,

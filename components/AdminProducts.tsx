@@ -31,7 +31,7 @@ type ActionState = {
 } | null;
 
 const inputClass =
-  "h-11 w-full rounded-md border border-beauty-line bg-white/80 px-3 text-sm text-beauty-graphite outline-none transition focus:border-beauty-primary focus:ring-4 focus:ring-beauty-primary/10";
+  "h-11 w-full min-w-0 rounded-md border border-beauty-line bg-white/80 px-3 text-sm text-beauty-graphite outline-none transition focus:border-beauty-primary focus:ring-4 focus:ring-beauty-primary/10";
 
 type CategoryFilter = ProductCategory | "all";
 type StockFilter = StockStatus | "all";
@@ -100,7 +100,7 @@ export function AdminProducts({ products }: AdminProductsProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6 overflow-hidden">
       <div className="rounded-lg border border-beauty-line bg-beauty-surface p-4 sm:p-6">
         <label className="block text-sm font-medium text-beauty-plum">
           Пароль администратора
@@ -165,7 +165,7 @@ export function AdminProducts({ products }: AdminProductsProps) {
           </p>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-4">
+        <div className="grid gap-3 md:grid-cols-4 overflow-hidden">
           <input
             className={inputClass}
             value={searchQuery}
@@ -234,7 +234,7 @@ export function AdminProducts({ products }: AdminProductsProps) {
           >
             <input type="hidden" name="id" value={product.id} />
 
-            <div className="grid gap-3 sm:grid-cols-[112px_1fr]">
+            <div className="grid gap-3 min-w-0 sm:grid-cols-[112px_1fr]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={product.image}
@@ -291,7 +291,7 @@ export function AdminProducts({ products }: AdminProductsProps) {
 
 function ProductFields({ product }: { product?: Product }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-3 min-w-0 overflow-hidden sm:grid-cols-2">
       <input
         className={inputClass}
         name="brand"
@@ -392,14 +392,14 @@ function ProductFields({ product }: { product?: Product }) {
         defaultValue={product?.image}
         placeholder="Ссылка на фото или оставьте текущее"
       />
-      <label className="flex min-h-14 items-center gap-3 rounded-md border border-dashed border-beauty-line bg-white/60 px-3 text-sm text-beauty-muted sm:col-span-2">
+      <label className="flex min-h-14 min-w-0 items-center gap-3 overflow-hidden rounded-md border border-dashed border-beauty-line bg-white/60 px-3 text-sm text-beauty-muted sm:col-span-2">
         <ImageUp size={18} className="text-beauty-primaryDeep" />
         <span className="min-w-28 text-beauty-plum">Загрузить фото</span>
         <input
           name="imageFile"
           type="file"
           accept="image/png,image/jpeg,image/webp"
-          className="min-w-0 flex-1 text-sm"
+          className="min-w-0 max-w-full flex-1 text-sm"
         />
       </label>
     </div>

@@ -25,7 +25,7 @@ const deliveryOptions = [
   {
     value: "courier",
     title: "Курьер",
-    description: "По городу, оплата курьеру",
+    description: "По городу, оплата курьеру · +20 TMT",
     icon: Bike,
   },
   {
@@ -69,9 +69,21 @@ export function CheckoutForm() {
   const [deliveryMethod, setDeliveryMethod] = useState("courier");
   const [isPending, startTransition] = useTransition();
 
-  const total = useMemo(
+  const COURIER_FEE = 20;
+
+  const subtotal = useMemo(
     () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
     [items],
+  );
+
+  const totalQuantity = useMemo(
+    () => items.reduce((s, i) => s + i.quantity, 0),
+    [items],
+  );
+
+  const total = useMemo(
+    () => subtotal + (deliveryMethod === "courier" ? COURIER_FEE : 0),
+    [subtotal, deliveryMethod],
   );
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -291,8 +303,14 @@ export function CheckoutForm() {
           <div className="mt-5 space-y-3 border-t border-beauty-line pt-5">
             <div className="flex items-center justify-between text-sm text-beauty-muted">
               <span>Товары</span>
-              <span>{items.length}</span>
+              <span>{totalQuantity} шт.</span>
             </div>
+            {deliveryMethod === "courier" && (
+              <div className="flex items-center justify-between text-sm text-beauty-muted">
+                <span>Доставка курьером</span>
+                <span className="text-beauty-primary">+{COURIER_FEE} TMT</span>
+              </div>
+            )}
             <div className="flex items-center justify-between text-lg font-medium text-beauty-plum">
               <span>Итого</span>
               <span>{money.format(total)}</span>

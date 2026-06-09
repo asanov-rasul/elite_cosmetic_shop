@@ -32,7 +32,7 @@ export async function generateMetadata({
   }
 
   const label = categoryLabels[category];
-  const description = `${label} в Bahar Beauty: селективная и корейская косметика с оплатой при получении.`;
+  const description = `${label} в Elite Cosmetic: селективная и корейская косметика с оплатой при получении.`;
 
   return {
     title: label,
@@ -41,7 +41,7 @@ export async function generateMetadata({
       canonical: `/category/${category}`,
     },
     openGraph: {
-      title: `${label} | Bahar Beauty`,
+      title: `${label} | Elite Cosmetic`,
       description,
       url: `/category/${category}`,
       type: "website",
@@ -71,7 +71,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               {label}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-beauty-muted">
-              Подборка Bahar Beauty в категории "{label}" с оплатой при
+              Подборка Elite Cosmetic в категории "{label}" с оплатой при
               получении.
             </p>
           </div>
