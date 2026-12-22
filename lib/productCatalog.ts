@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { unstable_cache } from "next/cache";
 import { z } from "zod";
 import { getSupabaseAdmin, hasSupabaseConfig } from "@/lib/supabaseServer";
 import {
@@ -131,10 +132,15 @@ export async function getCatalog(): Promise<Catalog> {
   }
 }
 
-// Для витрины: не падает, если база недоступна.
-export async function getProducts(): Promise<Product[]> {
-  return (await getCatalog()).products;
-}
+export const catalogTag = "catalog";
+
+// Для витрины: не падает, если база недоступна, и помнит каталог 5 минут,
+// чтобы посетители не ждали базу при каждом открытии страницы.
+export const getProducts = unstable_cache(
+  async (): Promise<Product[]> => (await getCatalog()).products,
+  ["catalog-products"],
+  { revalidate: 300, tags: [catalogTag] },
+);
 
 export async function writeProducts(products: Product[]) {
   if (!hasSupabaseConfig()) {
