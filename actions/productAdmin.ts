@@ -5,7 +5,7 @@ import { z } from "zod";
 import {
   createProduct,
   deleteStoredProduct,
-  getProducts,
+  getStoredProducts,
   productInputSchema,
   productSchema,
   updateStoredProduct,
@@ -109,7 +109,7 @@ export async function addProduct(
   try {
     assertAdminPassword(formData);
     const input = await readProductInput(formData);
-    const products = await getProducts();
+    const products = await getStoredProducts();
     const baseId = slugify(`${input.brand}-${input.name}`);
     const id = products.some((product) => product.id === baseId)
       ? `${baseId}-${crypto.randomUUID().slice(0, 6)}`
@@ -134,7 +134,7 @@ export async function updateProduct(
   try {
     assertAdminPassword(formData);
 
-    const products = await getProducts();
+    const products = await getStoredProducts();
     const id = String(formData.get("id") || "");
     const currentProduct = products.find((product) => product.id === id);
 

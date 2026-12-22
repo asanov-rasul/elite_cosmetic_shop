@@ -8,6 +8,10 @@ import {
   type ProductCategory,
 } from "@/types/product";
 
+// Страница собирается заранее. Обновляем её, чтобы запасной каталог
+// не остался в кэше после восстановления базы.
+export const revalidate = 300;
+
 type CategoryPageProps = {
   params: Promise<{
     category: string;

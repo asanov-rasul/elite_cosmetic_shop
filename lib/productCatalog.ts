@@ -90,7 +90,10 @@ async function getLocalProducts(): Promise<Product[]> {
   return products;
 }
 
-export async function getProducts(): Promise<Product[]> {
+// Сколько ждать базу, прежде чем показать запасной каталог.
+const catalogTimeoutMs = 4000;
+
+export async function getStoredProducts(): Promise<Product[]> {
   if (!hasSupabaseConfig()) {
     return getLocalProducts();
   }
@@ -102,13 +105,35 @@ export async function getProducts(): Promise<Product[]> {
       "id,name,brand,category,price,old_price,image,stock_status,promo_sections,volume,tag",
     )
     .order("created_at", { ascending: false })
-    .order("name", { ascending: true });
+    .order("name", { ascending: true })
+    .abortSignal(AbortSignal.timeout(catalogTimeoutMs));
 
   if (error) {
     throw new Error(`Не удалось загрузить товары из Supabase: ${error.message}`);
   }
 
   return z.array(z.custom<ProductRow>()).parse(data).map(rowToProduct);
+}
+
+export type Catalog = {
+  products: Product[];
+  // true, если база не ответила и показан каталог из data/products.json
+  isFallback: boolean;
+};
+
+export async function getCatalog(): Promise<Catalog> {
+  try {
+    return { products: await getStoredProducts(), isFallback: false };
+  } catch (error) {
+    console.error("База недоступна, показан запасной каталог", error);
+
+    return { products: await getLocalProducts(), isFallback: true };
+  }
+}
+
+// Для витрины: не падает, если база недоступна.
+export async function getProducts(): Promise<Product[]> {
+  return (await getCatalog()).products;
 }
 
 export async function writeProducts(products: Product[]) {

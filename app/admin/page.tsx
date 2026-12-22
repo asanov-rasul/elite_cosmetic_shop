@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AdminProducts } from "@/components/AdminProducts";
-import { getProducts } from "@/lib/productCatalog";
+import { getCatalog } from "@/lib/productCatalog";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPage() {
-  const products = await getProducts();
+  const { products, isFallback } = await getCatalog();
 
   return (
     <main className="min-h-[calc(100vh-4rem)] bg-beauty-background">
@@ -39,6 +39,16 @@ export default async function AdminPage() {
               наличия, витринные разделы и фотографии.
             </p>
           </div>
+
+          {isFallback ? (
+            <p
+              role="alert"
+              className="mb-6 rounded-md bg-beauty-danger/10 px-4 py-3 text-sm text-beauty-danger"
+            >
+              База данных недоступна. Показан запасной каталог, изменения
+              сейчас не сохранятся.
+            </p>
+          ) : null}
 
           <AdminProducts products={products} />
         </div>

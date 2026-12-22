@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "Селективная и корейская косметика",
   description:
     "Каталог Elite Cosmetic: уход, макияж, SPF, очищение и тональные средства с оплатой при получении.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Elite Cosmetic - косметика с оплатой при получении",
     description:
